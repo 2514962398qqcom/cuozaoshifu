@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>生成游戏图标</title>
+</head>
+<body>
+    <h1>游戏图标生成器</h1>
+    <p>由于无法直接生成图片文件，请按照以下步骤创建图标：</p>
+    
+    <h2>方法一：使用在线工具</h2>
+    <ol>
+        <li>访问 <a href="https://realfavicongenerator.net/" target="_blank">RealFaviconGenerator</a></li>
+        <li>上传一个 512x512 的图标图片</li>
+        <li>下载生成的文件，包括 icon-192.png 和 icon-512.png</li>
+        <li>将文件放在项目根目录</li>
+    </ol>
+    
+    <h2>方法二：手动创建</h2>
+    <p>创建两个PNG图标文件：</p>
+    <ul>
+        <li><strong>icon-192.png</strong> - 192x192像素</li>
+        <li><strong>icon-512.png</strong> - 512x512像素</li>
+    </ul>
+    <p>图标建议使用搓澡相关的图案，如：🧽 搓澡巾、💧 水滴等</p>
+    
+    <h2>方法三：使用Canvas生成（临时方案）</h2>
+    <canvas id="iconCanvas" width="512" height="512" style="border: 1px solid #000;"></canvas>
+    <br>
+    <button onclick="generateIcons()">生成图标</button>
+    <button onclick="downloadIcon(192)">下载192x192</button>
+    <button onclick="downloadIcon(512)">下载512x512</button>
+    
+    <script>
+        function generateIcons() {
+            const canvas = document.getElementById('iconCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 绘制背景
+            const gradient = ctx.createLinearGradient(0, 0, 512, 512);
+            gradient.addColorStop(0, '#2c3e50');
+            gradient.addColorStop(1, '#34495e');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 512, 512);
+            
+            // 绘制搓澡巾图标
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 300px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🧽', 256, 256);
+            
+            // 添加边框
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(20, 20, 472, 472);
+        }
+        
+        function downloadIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // 绘制背景
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#2c3e50');
+            gradient.addColorStop(1, '#34495e');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // 绘制搓澡巾图标
+            ctx.fillStyle = '#fff';
+            ctx.font = `bold ${size * 0.6}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🧽', size / 2, size / 2);
+            
+            // 添加边框
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = size / 50;
+            ctx.strokeRect(size / 25, size / 25, size * 23 / 25, size * 23 / 25);
+            
+            // 下载
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `icon-${size}.png`;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+        
+        // 自动生成
+        generateIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Netlify部署配置
+[build]
+  publish = "."
+  
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
